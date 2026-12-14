@@ -28,10 +28,21 @@ SPECIAL = {
 }
 NAV = ("boxster", "platform", "enterprise", "resources", "pricing", "studio")
 FOOTER = {
-    "Product": ("boxster", "platform", "workflow-templates", "integrations", "studio", "pricing"),
-    "Enterprise": ("enterprise", "enterprise/custom-business-flow-applications", "enterprise/security", "enterprise/integrations", "enterprise/deployment-and-support"),
-    "Resources": ("resources", "guides", "blog", "docs", "glossary", "faq", "case-studies"),
-    "Company": ("what-is-uccaara", "about", "careers", "partners", "security", "privacy", "terms", "contact"),
+    "Platform": (
+        ("platform", "How it works", ""), ("workflow-templates", "Boxster playbooks", ""),
+        ("studio", "Studio", ""), ("integrations", "Integrations", ""), ("pricing", "Pricing", ""),
+    ),
+    "AI employees": (
+        ("boxster", "Meet Boxster", ""), ("boxster", "Receptionist", "#receptionist"),
+        ("boxster", "Sales", "#sdr"), ("boxster", "Recruitment", "#recruitment"),
+        ("boxster", "Customer support", "#customer-support"),
+    ),
+    "Company": (
+        ("enterprise", "Enterprise", ""), ("resources", "Resources", ""),
+        ("what-is-uccaara", "What is Uccaara?", ""), ("about", "About Uccaara", ""),
+        ("security", "Security", ""), ("privacy", "Privacy", ""),
+        ("terms", "Terms", ""), ("contact", "Book a live demo", ""),
+    ),
 }
 
 
@@ -116,7 +127,9 @@ def layout(market, slug, title, description, body, production):
     if slug.startswith("blog/"):
         structured.append({**schema, "@type": "Article", "headline": title, "mainEntityOfPage": canonical})
     group_links = "".join(
-        f'<div><h2>{group}</h2>{"".join(link(market, item) for item in routes)}</div>'
+        f'<div><h3>{group}</h3><ul>'
+        + "".join(f'<li>{link(market, item, label, fragment=fragment)}</li>' for item, label, fragment in routes)
+        + "</ul></div>"
         for group, routes in FOOTER.items()
     )
     nav_items = navigation(market, slug)
@@ -140,12 +153,18 @@ def layout(market, slug, title, description, body, production):
 <details class="mobile-menu"><summary>Menu</summary><nav aria-label="Mobile navigation">{nav_items}{link(market, "contact", "Book a demo")}</nav></details></div>
 </div></header>
 <main id="main">{body}</main>
-<footer class="footer"><div class="wrap footer-grid"><div>
+<footer class="footer"><div class="wrap footer-inner">
+<div class="footer-cta"><h2>Give your team Boxster.</h2>
+{link(market, "contact", "Talk to our team", "button footer-action")}</div>
+<div class="footer-grid"><div class="footer-brand">
 <a class="brand" href="{market.url()}"><img src="/assets/logo-light.png" width="156" height="36" alt="Uccaara home" loading="lazy"></a>
-<p>AI voice workflows for business teams.</p><a href="mailto:{INBOX}">{INBOX}</a>
+<p>Uccaara’s AI employees answer calls and carry out the next approved step.</p>
+<a href="mailto:{INBOX}">{INBOX}</a>
 </div><nav aria-label="Footer navigation">{group_links}</nav></div>
-<div class="wrap footer-bottom"><small>© 2026 EWall Solutions Pvt. Ltd.</small>
-<button type="button" class="motion-toggle" aria-pressed="false" hidden>Animations <span aria-hidden="true" data-motion-state>Off</span></button></div></footer>
+<div class="footer-bottom"><small>Uccaara is a product of EWall Solutions Pvt. Ltd. © 2026</small>
+<button type="button" class="motion-toggle" aria-pressed="false" hidden>Animations <span aria-hidden="true" data-motion-state>Off</span></button></div>
+<p class="footer-wordmark" aria-hidden="true">UCCAARA</p>
+</div></footer>
 </body></html>'''
 
 
@@ -212,12 +231,7 @@ def homepage(market):
 <ul class="systems"><li>Salesforce</li><li>HubSpot</li><li>Freshdesk</li><li>Microsoft 365</li><li>Google Calendar</li><li>Twilio</li></ul>
 </div></section>
 <section class="wrap section split enterprise-cta"><div><h2>Keep people in charge of the exceptions</h2><p>Define which information Boxster can access, who owns a handoff and how to review the outcome.</p></div>{link(market,"enterprise","Explore enterprise","button dark")}</section>
-{cta(market)}
 '''
-
-
-def cta(market):
-    return f'<section class="closing"><div class="wrap section split"><div><h2>Bring one call you want to improve</h2><p>We can work through the outcome, the systems involved and when a person should step in.</p></div>{link(market, "contact", "Book a demo", "button light")}</div></section>'
 
 
 def boxster(market):
@@ -230,7 +244,7 @@ def boxster(market):
     )
     return f'''<section class="wrap section"><div class="section-head"><h2>From a question to an approved action</h2><p>Boxster uses the context, tools and permissions you configure. Your team decides when it should transfer a call or stop for review.</p></div>
 <div class="actions">{link(market,"studio","Hear Boxster","button primary")}{link(market,"workflow-templates","Explore playbooks","button outline")}</div></section>
-<section id="roles" class="steps-band"><div class="wrap section"><h2>Boxster roles</h2><div class="role-details">{cards}</div></div></section>{cta(market)}'''
+<section id="roles" class="steps-band"><div class="wrap section"><h2>Boxster roles</h2><div class="role-details">{cards}</div></div></section>'''
 
 
 def studio(market, live_studio):
@@ -244,7 +258,7 @@ def studio(market, live_studio):
         "{phone_example}", "+44 7…" if market.code == "uk" else "+353 8…"
     )
     return (panels if live_studio else "") + f'''<section class="wrap section"><h2>Recorded voice samples</h2><p class="regional-note">Recorded {accent} examples. Listen to a sample or expand the transcript, then request a live demo for your own workflow.</p>
-<div class="samples">{samples}</div></section>{cta(market)}'''
+<div class="samples">{samples}</div></section>'''
 
 
 def pricing(market):
@@ -259,7 +273,7 @@ def pricing(market):
         cards.append(f'<article class="price-card"><h2>{label}</h2><p class="price"><strong>{value}</strong>{unit}</p><p>{desc}</p>{mail(f"Uccaara {market.code.upper()} {label} pricing", f"Enquire about {label}", "button outline")}</article>')
     return f'''<section class="wrap section"><div class="price-grid">{"".join(cards)}</div>
 <p class="fine">Estimated {market.currency} equivalents of Uccaara’s published INR rates. The 11 December 2026 conversion uses <a href="{ECB}">ECB reference rates</a>. Confirm billing currency, taxes and final prices with Uccaara.</p>
-<p class="fine"><a href="https://uccaara.com/faq">Published plan pricing</a></p></section>{cta(market)}'''
+<p class="fine"><a href="https://uccaara.com/faq">Published plan pricing</a></p></section>'''
 
 
 def faq(market):
@@ -296,7 +310,6 @@ def content_page(market, slug, production):
         hero(market, title, description, slug)
         + f'<div class="wrap section detail-grid"><article class="prose">{region_context(market, slug)}{articles}</article>'
         + f'<aside class="related"><h2>Explore next</h2><ul>{related_links}</ul></aside></div>'
-        + (cta(market) if slug in {"platform", "enterprise", "integrations"} else "")
     )
 
 

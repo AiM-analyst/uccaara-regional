@@ -25,6 +25,10 @@
   --violet-soft: #efefff;
   --focus: #765bdb;
   --panel: #171629;
+  --footer-indigo: #0c1029;
+  --footer-rule: #363a52;
+  --footer-muted: #b3b6ca;
+  --footer-watermark: #202442;
   --panel-top: #1c1b33;
   --panel-line: #3e3c59;
   --panel-soft: #c6c3e2;
@@ -74,7 +78,6 @@ p + p { margin-top: .7rem; }
 .outline:hover { background: var(--violet-soft); }
 .dark, .top-demo { background: var(--ink); color: var(--paper); }
 .top-demo:hover, .dark:hover { background: var(--violet-deep); }
-.light { background: var(--paper); color: var(--violet-deep); }
 .actions { margin-top: 1.55rem; display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; }
 .text-link { color: var(--violet-deep); font-weight: 650; }
 .header { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line); }
@@ -134,8 +137,6 @@ p + p { margin-top: .7rem; }
 .integration-band .text-link { display: inline-block; margin-top: .8rem; }
 .systems { min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; list-style: none; margin: 0; padding: 0; width: min(100%, 26rem); }
 .systems li { padding: .55rem .7rem; background: var(--paper); border: 1px solid var(--line); border-radius: .45rem; font-size: .84rem; font-weight: 650; }
-.closing { background: var(--violet-deep); color: var(--white); }
-.closing p { color: var(--white); }
 .subhero { padding-block: clamp(2.5rem, 6.5vw, 5.5rem); background: var(--surface); border-bottom: 1px solid var(--line); }
 .subhero h1 { max-width: 18ch; font-size: clamp(2.55rem, 5.8vw, 5rem); }
 .breadcrumb { display: flex; align-items: center; gap: .5rem; margin-bottom: .8rem; font-size: .82rem; color: var(--muted); }
@@ -172,16 +173,81 @@ audio { width: 100%; min-width: 0; height: 2.5rem; }
 .contact-grid .outline { margin-top: .85rem; }
 .contact-form { display: grid; gap: .85rem; padding: 1rem; border: 1px solid var(--line); border-radius: .65rem; background: var(--surface); }
 .contact-form button { justify-self: start; }
-.footer { background: var(--panel); color: var(--white); }
-.footer-grid { display: grid; grid-template-columns: 1fr 3.5fr; gap: 1.55rem; padding-block: 2rem; }
-.footer-grid p { color: var(--panel-soft); font-size: .86rem; margin: .55rem 0; }
-.footer nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+/* A full-width invitation above the Uccaara directory. */
+.footer { background: var(--footer-indigo); color: var(--white); overflow: clip; }
+.footer-inner { padding-top: clamp(2rem, 4.5vw, 4.2rem); }
+.footer-cta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem 2.5rem;
+  border-bottom: 1px solid var(--footer-rule);
+  padding-bottom: clamp(1.5rem, 3vw, 2.75rem);
+}
+.footer-cta h2 { font-size: clamp(2.25rem, 4.8vw, 4.25rem); font-weight: 500; }
+.footer-action {
+  flex: none;
+  border-color: var(--footer-muted);
+  color: var(--white);
+}
+.footer-action:hover { background: var(--footer-watermark); border-color: var(--white); }
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.45fr);
+  align-items: start;
+  gap: clamp(1.7rem, 5.5vw, 5rem);
+  padding-block: clamp(1.8rem, 4.4vw, 4rem);
+}
+.footer-brand { min-width: 0; }
+.footer-brand p {
+  max-width: 27ch;
+  margin-top: .9rem;
+  font-size: .9rem;
+  line-height: 1.58;
+  color: var(--footer-muted);
+}
+.footer-brand > a:not(.brand) { display: inline-block; margin-top: .65rem; color: var(--footer-muted); font-size: .84rem; }
+.footer nav { min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.1rem, 3vw, 2.6rem); }
 .footer nav div { min-width: 0; }
-.footer nav h2 { font: 650 .84rem var(--body); margin: .3rem 0 .55rem; letter-spacing: 0; }
-.footer nav a { display: block; color: var(--panel-soft); text-decoration: none; font-size: .78rem; margin-bottom: .3rem; }
+.footer nav h3 {
+  margin-bottom: .75rem;
+  color: var(--footer-muted);
+  font: 700 .75rem/1.35 var(--body);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+.footer nav ul { list-style: none; padding: 0; margin: 0; }
+.footer nav a {
+  display: flex;
+  align-items: center;
+  min-height: 2.15rem;
+  color: var(--white);
+  text-decoration: none;
+  font-size: .88rem;
+  overflow-wrap: anywhere;
+}
 .footer nav a:hover { text-decoration: underline; }
-.footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .55rem; padding-block: .8rem; border-top: 1px solid var(--panel-line); color: var(--panel-soft); }
-.motion-toggle { border: 1px solid var(--panel-line); background: var(--panel-top); color: var(--white); border-radius: 1rem; padding: .35rem .62rem; font-size: .8rem; }
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .65rem;
+  padding-block: .85rem;
+  border-block: 1px solid var(--footer-rule);
+  color: var(--footer-muted);
+}
+.footer-wordmark {
+  margin-top: clamp(1.25rem, 3.5vw, 3rem);
+  margin-bottom: -.1em;
+  color: var(--footer-watermark);
+  font: 650 clamp(3rem, 15vw, 14.5rem)/.86 var(--display);
+  letter-spacing: -.075em;
+  text-align: center;
+  white-space: nowrap;
+  user-select: none;
+}
+.motion-toggle { border: 1px solid var(--footer-rule); background: transparent; color: var(--white); border-radius: 1rem; padding: .35rem .62rem; font-size: .8rem; }
 .motion-toggle span { margin-left: .35rem; }
 .motion-toggle[aria-pressed=true] span { color: var(--panel-accent); }
 .chooser img { margin-bottom: 2rem; }
@@ -207,7 +273,9 @@ audio { width: 100%; min-width: 0; height: 2.5rem; }
   .split { align-items: flex-start; flex-direction: column; }
   .steps, .role-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .price-grid, .samples { grid-template-columns: minmax(0, 1fr); }
+  .footer-cta { align-items: flex-start; flex-direction: column; }
   .footer nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer nav a { min-height: 2.5rem; }
 }
 @media (max-width: 400px) {
   .wrap { width: calc(100% - 1.6rem); }
@@ -218,6 +286,7 @@ audio { width: 100%; min-width: 0; height: 2.5rem; }
   .markets a { width: 1.65rem; height: 1.65rem; }
   .mobile-menu summary { padding-inline: .55rem; }
   .roles a, .role-detail { padding-inline: .7rem; }
+  .footer nav { grid-template-columns: 1fr; gap: 1.35rem; }
 }
 
 .studio-scenario { display: grid; gap: .3rem; width: min(22rem, 100%); margin-bottom: 1rem; font-weight: 650; }
