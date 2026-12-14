@@ -4,9 +4,15 @@ import shutil
 from collections import Counter
 from hashlib import sha256
 from html.parser import HTMLParser
+from html import escape
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+BRAND_LOGOS = {
+    'Faloup': '/assets/faloup-icon-CevR5407.svg',
+    'Inthora': '/assets/brand-icon.png',
+    'Uccaara': '/assets/logo-dark.png',
+}
 
 
 class Fields(HTMLParser):
@@ -84,8 +90,12 @@ def prepare(folder, brand, blog, worker_suffix=None):
         file.write_text(html, encoding='utf-8')
     asset_folder = folder / '_cms'
     asset_folder.mkdir(exist_ok=True)
-    for asset in ('editor.html', 'editor.css', 'editor.js'):
+    for asset in ('editor.css', 'editor.js'):
         shutil.copyfile(HERE / asset, asset_folder / asset)
+    editor = (HERE / 'editor.html').read_text(encoding='utf-8')
+    for key, value in {'brand': brand, 'logo': BRAND_LOGOS[brand], 'theme': brand.lower()}.items():
+        editor = editor.replace('{{' + key + '}}', escape(value, quote=True))
+    (asset_folder / 'editor.html').write_text(editor, encoding='utf-8')
     for market in ('uk', 'eu'):
         source = folder / market / blog / 'index.html'
         shell = source.read_text(encoding='utf-8')

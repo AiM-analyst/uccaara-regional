@@ -112,7 +112,7 @@ async function admin(request, env, url) {
   if (request.method === 'GET' && url.pathname === '/admin/') {
     const response = await asset(env, request, '/_cms/editor.html');
     return new Response(response.body, {headers: {'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex',
-      'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"}});
+      'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"}});
   }
   if (url.pathname !== '/admin/api/content') return json({error:'Page not found.'}, 404);
   const catalog = await catalogue(env, request);
