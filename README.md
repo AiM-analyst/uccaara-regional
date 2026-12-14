@@ -20,10 +20,11 @@ Run `npm ci` followed by `python3 build.py --live-studio --zip uccaara-studio.zi
 Configure these values for the Pages deployment through Cloudflare rather than in GitHub or the client bundle:
 
 - `ELEVENLABS_API_KEY` and `ELEVENLABS_AGENT_ID` for the authenticated Boxster demo agent.
+- `ELEVENLABS_EU_AGENT_ID` for a separate EU browser voice. The EU edition uses `ELEVENLABS_AGENT_ID` if this value is omitted.
 - `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET` for the site’s hostname. Use a managed widget with the Studio hostname allowed.
 - `ELEVENLABS_PHONE_NUMBER_ID` for the Twilio number imported into ElevenLabs and enabled for outbound calls.
 - `TWILIO_VERIFY_SERVICE_SID`, `TWILIO_VERIFY_API_KEY_SID` and `TWILIO_VERIFY_API_KEY_SECRET` for the SMS verification service.
 
-The browser mode can be activated before phone mode. Keep the agent private and configure a two-minute provider-side session limit. In the agent prompt, use `{{region}}` and `{{scenario}}` as dynamic variables, with defaults. Have the agent identify itself as Boxster, explain that this is an AI demo, avoid collecting sensitive information, and use example data without access to business systems. Set provider usage limits and set Twilio Verify Fraud Guard, permitted destinations and rate controls to match the supported rollout.
+The phone panel stays hidden until its provider settings are connected. Keep the browser agents private and limited to the Studio hostname. The Boxster agents use a two-minute provider-side session limit, no voice recording, zero-retention mode and provider usage limits. In the agent prompt, use `{{region}}` and `{{scenario}}` as dynamic variables, with defaults. Have the agent identify itself as Boxster, explain that this is an AI demo, avoid collecting sensitive information, and use example data without access to business systems. Configure Twilio Verify Fraud Guard, permitted destinations and rate controls before enabling calls.
 
 Check `/api/studio/availability` after deployment. Test conversations require visitor microphone permission. Call verification requires an SMS-capable UK or EU mobile number and explicit opt-in, then the six-digit code. Use an authorised test recipient to verify delivery and call connection.

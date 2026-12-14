@@ -20,7 +20,7 @@ INBOX = "hello@uccaara.com"
 SPECIAL = {
     "": ("Home", "AI employees for business calls", "Meet Boxster, Uccaara’s AI employee for answering calls, booking appointments and handing exceptions to your team."),
     "boxster": ("Boxster", "Meet Boxster, your AI employee", "Explore Boxster roles for reception, sales, support and more, with approved actions and human handoffs."),
-    "studio": ("Studio", "Try Boxster in Uccaara Studio", "Try a Boxster conversation in your browser, request an AI test call or listen to sample conversations."),
+    "studio": ("Studio", "Try Boxster in Uccaara Studio", "Speak with the Boxster AI demo in your browser or listen to sample conversations."),
     "faq": ("FAQ", "Uccaara and Boxster FAQs", "Find answers about AI voice workflows, Boxster pricing, Studio, system integrations and human handoffs."),
     "pricing": ("Pricing", "Boxster pricing", "Compare local monthly estimates for Uccaara Starter and Growth and learn how Enterprise pricing is scoped."),
     "contact": ("Contact", "Discuss a Boxster workflow", "Enquire about Uccaara, request a Boxster demo or discuss a custom voice workflow for your organisation."),
@@ -256,11 +256,10 @@ def studio(market, live_studio):
 <audio controls preload="none" src="/assets/audio/{market.code}-{slug}.mp3?v=2" aria-label="{label} voice sample"></audio>
 <details><summary>Read the transcript</summary><p><strong>Boxster</strong> {escape(dialogue[market.code])}</p></details>
 </article>''' for slug, label, question, dialogue in SAMPLES)
-    accent = "British English" if market.code == "uk" else "Irish English"
     panels = (ROOT / "studio" / "panels.html").read_text().replace("{region}", market.code).replace(
         "{phone_example}", "+44 7…" if market.code == "uk" else "+353 8…"
     )
-    return (panels if live_studio else "") + f'''<section class="wrap section"><h2>Recorded voice samples</h2><p class="regional-note">Recorded {accent} examples. Listen to a sample or expand the transcript, then request a live demo for your own workflow.</p>
+    return (panels if live_studio else "") + f'''<section class="wrap section"><h2>Recorded voice samples</h2>
 <div class="samples">{samples}</div></section>'''
 
 

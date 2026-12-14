@@ -61,9 +61,11 @@ function verify(env, resource, fields) {
   });
 }
 
-async function session(env) {
+async function session(env, region) {
   const endpoint = new URL(elevenLabs + 'conversation/get-signed-url');
-  endpoint.searchParams.set('agent_id', env.ELEVENLABS_AGENT_ID);
+  const agentId = region === 'eu' ? env.ELEVENLABS_EU_AGENT_ID || env.ELEVENLABS_AGENT_ID : env.ELEVENLABS_AGENT_ID;
+  endpoint.searchParams.set('agent_id', agentId);
+  endpoint.searchParams.set('include_conversation_id', 'true');
   const result = await provider(endpoint, {headers: {'xi-api-key': env.ELEVENLABS_API_KEY}});
   const address = result.ok && result.data.signed_url;
   if (typeof address !== 'string') return json({error: 'Boxster could not start a session. Please try again.'}, 502);
@@ -157,7 +159,7 @@ export default {
       if (!await checkTurnstile(body, request, env, actions[endpoint])) {
         return json({error: 'Please complete the verification and try again.'}, 403);
       }
-      if (endpoint === 'session') return await session(env);
+      if (endpoint === 'session') return await session(env, body.region);
       if (endpoint === 'verify') return await sendCode(body, env);
       return await call(body, env);
     } catch {

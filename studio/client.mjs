@@ -99,7 +99,7 @@ async function startVoice(siteKey) {
   voiceStatus.textContent = 'Preparing your conversation…';
   try {
     const token = await challenge('studio_session', panel.querySelector('[data-session-challenge]'), siteKey);
-    const {signedUrl} = await endpoint('session', {challenge: token});
+    const {signedUrl} = await endpoint('session', {challenge: token, region: panel.dataset.region});
     voiceStatus.textContent = 'Waiting for microphone access…';
     conversation = await Conversation.startSession({
       signedUrl,
@@ -114,7 +114,12 @@ async function startVoice(siteKey) {
     stop.hidden = false;
     sessionTimer = setTimeout(() => stopVoice('The demo session has reached its two-minute limit.'), 120000);
   } catch (error) {
-    endVoice(error.name === 'NotAllowedError' ? 'Allow microphone access to speak with Boxster.' : 'Could not start the conversation. Check your microphone and try again.');
+    const microphoneErrors = {
+      NotAllowedError: 'Allow microphone access to speak with Boxster.',
+      NotFoundError: 'Connect a microphone and try again.',
+      NotReadableError: 'Check whether another app is using your microphone, then try again.',
+    };
+    endVoice(microphoneErrors[error.name] || 'Could not start the conversation. Please try again.');
   }
 }
 
@@ -188,6 +193,7 @@ async function initialise() {
       stop.addEventListener('click', () => stopVoice().catch(() => endVoice('Conversation ended.')));
     }
     if (available.calls) {
+      panel.querySelector('[data-call-panel]').hidden = false;
       phoneStage.disabled = false;
       form.addEventListener('submit', event => {
         event.preventDefault();
