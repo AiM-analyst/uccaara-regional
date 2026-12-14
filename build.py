@@ -16,7 +16,6 @@ ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
 ORIGIN = "https://uccaara.com"
 PREVIEW = "https://uccaara-regional.pages.dev"
-ECB = "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
 INBOX = "hello@uccaara.com"
 SPECIAL = {
     "": ("Home", "AI employees for business calls", "Meet Boxster, Uccaara’s AI employee for answering calls, booking appointments and handing exceptions to your team."),
@@ -59,7 +58,6 @@ class Market:
     name: str
     language: str
     language_tag: str
-    currency: str
     symbol: str
     per_euro: str
 
@@ -72,8 +70,8 @@ class Market:
 
 
 MARKETS = (
-    Market("uk", "United Kingdom", "en-GB", "en-GB", "GBP", "£", "0.83505"),
-    Market("eu", "European Union", "en", "en", "EUR", "€", "1"),
+    Market("uk", "United Kingdom", "en-GB", "en-GB", "£", "0.83505"),
+    Market("eu", "European Union", "en", "en", "€", "1"),
 )
 
 
@@ -182,17 +180,6 @@ def hero(market, title, desc, slug):
 </div></section>'''
 
 
-def region_context(market, slug):
-    if slug in {"platform", "enterprise", "integrations", "enterprise/security"}:
-        context = (
-            "For a UK rollout, bring the call types, opening hours, date formats and escalation rules your team already uses."
-            if market.code == "uk" else
-            "For an EU rollout, identify the countries, time zones, caller languages and support teams your workflow needs to cover."
-        )
-        return f'<p class="regional-note">{context}</p>'
-    return ""
-
-
 def integration_grid():
     tiles = []
     for slug, label in CONNECTED_SYSTEMS:
@@ -266,7 +253,7 @@ def boxster(market):
 def studio(market, live_studio):
     samples = "".join(f'''<article class="sample-card">
 <h2>{label}</h2><p class="caller">Caller <strong>{escape(question)}</strong></p>
-<audio controls preload="none" src="/assets/audio/{market.code}-{slug}.mp3" aria-label="{label} voice sample"></audio>
+<audio controls preload="none" src="/assets/audio/{market.code}-{slug}.mp3?v=2" aria-label="{label} voice sample"></audio>
 <details><summary>Read the transcript</summary><p><strong>Boxster</strong> {escape(dialogue[market.code])}</p></details>
 </article>''' for slug, label, question, dialogue in SAMPLES)
     accent = "British English" if market.code == "uk" else "Irish English"
@@ -287,9 +274,7 @@ def pricing(market):
         value = "Custom" if plan_price is None else market.amount(plan_price)
         unit = "" if plan_price is None else " <small>/ month</small>"
         cards.append(f'<article class="price-card"><h2>{label}</h2><p class="price"><strong>{value}</strong>{unit}</p><p>{desc}</p>{mail(f"Uccaara {market.code.upper()} {label} pricing", f"Enquire about {label}", "button outline")}</article>')
-    return f'''<section class="wrap section"><div class="price-grid">{"".join(cards)}</div>
-<p class="fine">Estimated {market.currency} equivalents of Uccaara’s published INR rates. The 11 December 2026 conversion uses <a href="{ECB}">ECB reference rates</a>. Confirm billing currency, taxes and final prices with Uccaara.</p>
-<p class="fine"><a href="https://uccaara.com/faq">Published plan pricing</a></p></section>'''
+    return f'<section class="wrap section"><div class="price-grid">{"".join(cards)}</div></section>'
 
 
 def faq(market):
@@ -330,7 +315,7 @@ def content_page(market, slug, production):
     return (
         hero(market, title, description, slug)
         + integrations
-        + f'<div class="wrap section detail-grid"><article class="prose">{region_context(market, slug)}{articles}</article>'
+        + f'<div class="wrap section detail-grid"><article class="prose">{articles}</article>'
         + f'<aside class="related"><h2>Explore next</h2><ul>{related_links}</ul></aside></div>'
     )
 

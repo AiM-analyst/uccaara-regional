@@ -132,15 +132,15 @@ PAGES = {
 
 SAMPLES = (
     ("receptionist", "Reception", "I need to change tomorrow’s appointment.", {
-        "uk": "Hello, this is Boxster. I can check whether there is another appointment available. Could you confirm the name on the booking?",
-        "eu": "Hello, this is Boxster. I can look for a new appointment at your local office. Could you confirm your booking reference?",
+        "uk": "Of course, I can help with that. What name is the appointment under? I’ll check what other times are free.",
+        "eu": "Sure, let’s find a time that works for you. Do you have your booking reference handy?",
     }),
     ("support", "Customer support", "Can someone help me with a delayed order?", {
-        "uk": "This is Boxster. I can look up the latest delivery update. Could you share your order reference? If I cannot find it, I will pass the details to our support team.",
-        "eu": "This is Boxster. I can check the delivery status. Could you tell me the delivery country and your order reference? I can send any exception to the right team.",
+        "uk": "That’s frustrating. Let me see where it’s got to. What’s your order number? If there’s no update, I’ll ask our support team to take a look.",
+        "eu": "Sorry it’s taking a while. Let me check on that for you. What’s your order number, and which country is it being delivered to?",
     }),
     ("sales", "Sales enquiry", "Can I speak to someone about a demo?", {
-        "uk": "Of course. This is Boxster. Could you tell me a little about your team and the type of calls you would like to handle? I can arrange a follow-up.",
-        "eu": "This is Boxster. I can help arrange a demo. Could you tell me which markets your team supports and what call you would like us to look at?",
+        "uk": "Absolutely. What sort of calls would you like help with? I can pass that on so the team can show you a demo that fits.",
+        "eu": "Happy to set that up. Which countries does your team support, and what sort of calls would you like us to walk through?",
     }),
 )
