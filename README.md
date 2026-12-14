@@ -1,5 +1,7 @@
 # Uccaara regional website
 
+[Abdullah IyandaOlohun Musa](https://github.com/AiM-analyst) contributed to the UK and EU website frontend, localisation and SEO. Uccaara’s brand and original materials belong to their respective owners.
+
 Static frontends for the UK and EU. Boxster is the product name. The root links to both editions.
 
 ```sh
