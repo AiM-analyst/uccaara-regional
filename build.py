@@ -27,6 +27,13 @@ SPECIAL = {
     "contact": ("Contact", "Discuss a Boxster workflow", "Enquire about Uccaara, request a Boxster demo or discuss a custom voice workflow for your organisation."),
 }
 NAV = ("boxster", "platform", "enterprise", "resources", "pricing", "studio")
+CONNECTED_SYSTEMS = (
+    ("salesforce", "Salesforce"), ("hubspot", "HubSpot"), ("zoho", "Zoho"),
+    ("freshdesk", "Freshdesk"), ("google-calendar", "Google Calendar"),
+    ("microsoft-365", "Microsoft 365"), ("whatsapp", "WhatsApp"), ("twilio", "Twilio"),
+    ("custom-apis", "Custom APIs"), ("mcp", "MCP servers"),
+    ("internal-tools", "Internal tools"), ("erp", "ERP"),
+)
 FOOTER = {
     "Platform": (
         ("platform", "How it works", ""), ("workflow-templates", "Boxster playbooks", ""),
@@ -186,6 +193,20 @@ def region_context(market, slug):
     return ""
 
 
+def integration_grid():
+    tiles = []
+    for slug, label in CONNECTED_SYSTEMS:
+        wordmark = slug == "twilio"
+        css = ' class="system-wordmark"' if wordmark else ""
+        label_css = ' class="visually-hidden"' if wordmark else ""
+        tiles.append(
+            f'<li{css}><img src="/assets/integrations/{slug}.svg" alt="" '
+            f'width="{94 if wordmark else 38}" height="{28 if wordmark else 38}" loading="lazy" decoding="async">'
+            f'<span{label_css}>{escape(label)}</span></li>'
+        )
+    return '<ul class="systems" aria-label="Apps and systems">' + "".join(tiles) + "</ul>"
+
+
 def homepage(market):
     role_items = "".join(
         f'<li><a href="{market.url("boxster")}#{slug}"><strong>{name}</strong>'
@@ -226,9 +247,10 @@ def homepage(market):
 </div></section>
 <section class="wrap section"><div class="section-head split"><div><h2>Pick a role for Boxster</h2><p>Start with a call your team already handles every day.</p></div>{link(market,"boxster","Explore the roles →","text-link", "#roles")}</div>
 <ul class="roles">{role_items}</ul></section>
-<section class="integration-band"><div class="wrap section split">
-<div><h2>Work with the systems your team already uses</h2><p>Bring approved data into a call and send outcomes back to the right place.</p>{link(market, "integrations", "View integrations →", "text-link")}</div>
-<ul class="systems"><li>Salesforce</li><li>HubSpot</li><li>Freshdesk</li><li>Microsoft 365</li><li>Google Calendar</li><li>Twilio</li></ul>
+<section class="integration-band" aria-labelledby="connected-systems"><div class="wrap section">
+<div class="integration-heading"><h2 id="connected-systems">Work with the systems your team already uses</h2>
+<div><p>Bring approved data into a call and send outcomes back to the right place.</p>{link(market, "integrations", "View integrations →", "text-link")}</div></div>
+{integration_grid()}
 </div></section>
 <section class="wrap section split enterprise-cta"><div><h2>Keep people in charge of the exceptions</h2><p>Define which information Boxster can access, who owns a handoff and how to review the outcome.</p></div>{link(market,"enterprise","Explore enterprise","button dark")}</section>
 '''
@@ -306,8 +328,14 @@ def content_page(market, slug, production):
     if not production and slug in {"privacy", "terms"}:
         articles += f'<p><a href="{ORIGIN}/{slug}">Read the published {label.lower()} page</a></p>'
     related_links = "".join(f"<li>{link(market, item)}</li>" for item in related)
+    integrations = (
+        f'<section class="wrap section integration-directory" aria-labelledby="app-list"><h2 id="app-list">Apps and systems</h2>'
+        f'<p>Review the tools your workflow needs and confirm which actions are available during discovery.</p>{integration_grid()}</section>'
+        if slug == "integrations" else ""
+    )
     return (
         hero(market, title, description, slug)
+        + integrations
         + f'<div class="wrap section detail-grid"><article class="prose">{region_context(market, slug)}{articles}</article>'
         + f'<aside class="related"><h2>Explore next</h2><ul>{related_links}</ul></aside></div>'
     )
