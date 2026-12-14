@@ -408,3 +408,19 @@ audio { width: 100%; min-width: 0; height: 2.5rem; }
 @media (min-width: 691px) {
   .studio-modes:has(> [data-call-panel]:not([hidden])) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Hallmark review: P4 H5 E4 S5 R5 V4 */
+.hero.wrap { width: min(calc(100% - 1.5rem), 88rem); min-height: auto; margin-block: clamp(.8rem, 2.3vw, 2.25rem); padding: clamp(1.35rem, 4vw, 4.5rem); background: var(--violet-soft); border-radius: clamp(.65rem, 2vw, 1.7rem); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.25rem, 4vw, 4rem); }
+.hero h1 { font-size: clamp(2.4rem, 5vw, 5.2rem); }
+.hero .voice-visual { padding: clamp(.8rem, 2.1vw, 1.6rem); background: var(--paper); border: 1px solid var(--line); border-radius: .9rem; box-shadow: var(--shadow); }
+.hero .voice-wave { height: clamp(11rem, 25vw, 23rem); }
+.subhero { background: var(--paper); }
+.subhero .wrap { padding-block-start: .9rem; border-top: 3px solid var(--violet); }
+.footer .footer-region .markets { display: flex; grid-template-columns: none; gap: .2rem; border-color: var(--footer-rule); }
+.footer .footer-region .markets a { min-height: 2rem; }
+.footer .footer-region .markets a[aria-current] { color: var(--violet-deep); }
+.cms-article { width: min(100% - 2rem, 70ch); margin-inline: auto; padding-block: clamp(2rem, 6vw, 6rem); overflow-wrap: anywhere; }
+.cms-article h1 { margin-block: .45em .3em; }
+.cms-article h2, .cms-article h3, .cms-article p { margin-block: .75em; }
+.cms-article a { text-decoration: underline; }
+@media (max-width: 700px) { .hero.wrap { grid-template-columns: minmax(0, 1fr); } }

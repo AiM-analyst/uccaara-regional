@@ -11,6 +11,7 @@ from urllib.parse import quote
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from content import FAQ, PAGES, ROLES, SAMPLES
+from cms.prepare import prepare
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
@@ -117,7 +118,7 @@ def region_switch(market, slug):
     items = []
     for option in MARKETS:
         active = ' aria-current="true"' if market == option else ""
-        items.append(f'<a href="{option.url(slug)}" aria-label="{option.name}"{active}>{option.code.upper()}</a>')
+        items.append(f'<a href="{option.url(slug)}?market={option.code}" data-market-link="{option.code}" aria-label="{option.name}"{active}>{option.code.upper()}</a>')
     return f'<nav class="markets" aria-label="Website region">{"".join(items)}</nav>'
 
 
@@ -175,7 +176,7 @@ def layout(market, slug, title, description, body, production):
 <header class="header"><div class="wrap nav-layout">
 <a class="brand" href="{market.url()}"><img src="/assets/logo-dark.png" width="156" height="36" alt="Uccaara home"></a>
 <nav class="primary-nav" aria-label="Primary navigation">{nav_items}</nav>
-<div class="nav-actions">{region_switch(market, slug)}{link(market, "contact", "Book a demo", "button top-demo")}
+<div class="nav-actions">{link(market, "contact", "Book a demo", "button top-demo")}
 <details class="mobile-menu"><summary>Menu</summary><nav aria-label="Mobile navigation">{nav_items}{link(market, "contact", "Book a demo")}</nav></details></div>
 </div></header>
 <main id="main">{body}</main>
@@ -188,6 +189,7 @@ def layout(market, slug, title, description, body, production):
 <a href="mailto:{INBOX}">{INBOX}</a>
 </div><nav aria-label="Footer navigation">{group_links}</nav></div>
 <div class="footer-bottom"><small>Uccaara is a product of EWall Solutions Pvt. Ltd. © 2026</small>
+<div class="footer-region">{region_switch(market, slug)}</div>
 <button type="button" class="motion-toggle" aria-pressed="false" hidden>Animations <span aria-hidden="true" data-motion-state>Off</span></button></div>
 <p class="footer-wordmark" aria-hidden="true">UCCAARA</p>
 </div></footer>
@@ -232,7 +234,7 @@ def homepage(market):
     local = "UK customers" if market.code == "uk" else "customers across EU markets"
     return f'''<section class="hero wrap">
 <div class="hero-copy" data-enter>
-<h1>From a customer call<br>to <em>work done.</em></h1>
+<h1>From a customer call<br> to <em>work done.</em></h1>
 <p class="lede">Meet Boxster, the Uccaara AI employee that answers calls, follows your rules and handles the next approved step for {local}.</p>
 <div class="actions">{link(market, "boxster", "Meet Boxster", "button primary")}<a class="button outline" href="#how-it-works">See how it works</a></div>
 </div>
@@ -411,6 +413,7 @@ def build(production, live_studio=False):
             redirects.extend(f"/{slug}{suffix} /uk/{slug}/ 301" for suffix in ("", "/"))
     (DIST / "_redirects").write_text("\n".join(redirects) + "\n")
     (DIST / "_headers").write_text("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n")
+    prepare(DIST, "Uccaara", "blog", "export default {fetch(request, env) {return editorialFetch(request, env, () => env.ASSETS.fetch(request));}};")
 
 
 if __name__ == "__main__":
@@ -422,7 +425,6 @@ if __name__ == "__main__":
     build(arguments.production, arguments.live_studio)
     if arguments.live_studio:
         subprocess.run(["node", "studio/build.mjs"], cwd=ROOT, check=True)
-        (DIST / "_routes.json").write_text(json.dumps({"version": 1, "include": ["/api/studio/*"], "exclude": []}))
     if arguments.zip:
         with ZipFile(arguments.zip, "w", ZIP_DEFLATED) as bundle:
             for file in sorted(DIST.rglob("*")):

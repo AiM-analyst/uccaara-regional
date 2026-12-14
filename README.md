@@ -30,3 +30,16 @@ Configure these values for the Pages deployment through Cloudflare rather than i
 The phone panel stays hidden until its provider settings are connected. Keep the browser agents private and limited to the Studio hostname. The Boxster agents use a two-minute provider-side session limit, no voice recording, zero-retention mode and provider usage limits. In the agent prompt, use `{{region}}` and `{{scenario}}` as dynamic variables, with defaults. Have the agent identify itself as Boxster, explain that this is an AI demo, avoid collecting sensitive information, and use example data without access to business systems. Configure Twilio Verify Fraud Guard, permitted destinations and rate controls before enabling calls.
 
 Check `/api/studio/availability` after deployment. Test conversations require visitor microphone permission. Call verification requires an SMS-capable UK or EU mobile number and explicit opt-in, then the six-digit code. Use an authorised test recipient to verify delivery and call connection.
+
+## Regional routing and editor
+
+The homepage uses Cloudflare's country lookup, with a UK fallback. Direct `/uk/` and `/eu/` links keep their region. The footer links can save a preferred region for future homepage visits.
+
+Editors use `/admin/` to edit existing page copy and search metadata, create both regional versions of a blog post, and save drafts or publish. Published content is rendered on the site without a Git push. New articles appear in the regional blog indexes and XML sitemap. The database retains edits when a new frontend build is deployed.
+
+1. Create a dedicated D1 database, apply `cms/schema.sql`, and bind it to the Pages project as `CMS_DB`.
+2. In Cloudflare Zero Trust, create a path-scoped Access application that protects `/admin`, `/admin/` and its subpaths. Use the email one-time PIN provider and an Allow policy for the named editors. Keep site content outside the editor path publicly accessible.
+3. Set the Pages production variables `CMS_ACCESS_ISSUER` to the Access team URL, `CMS_ACCESS_AUD` to the application audience, and `CMS_EDITORS` to the comma-separated editor email list. Apply the Access application to the final hostname as well during a domain migration. Keep the editor list and deployment credentials in Cloudflare settings.
+4. Redeploy the Pages build. Verify an allowed editor can sign in and save a draft, and that visitors without an approved identity cannot use the editor or API.
+
+The frontend still serves its built-in content when the editorial database is unavailable. Browser microphone support for Boxster requires the Uccaara build with `--live-studio`.
