@@ -1,0 +1,14 @@
+{
+  "name": "uccaara-regional",
+  "version": "1.0.0",
+  "description": "Static frontends for the UK and EU. Boxster is the product name. The root links to both editions.",
+  "scripts": {},
+  "dependencies": {
+    "@elevenlabs/client": "1.42.0",
+    "libphonenumber-js": "1.13.18"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "private": true
+}

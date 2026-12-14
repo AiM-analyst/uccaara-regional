@@ -2,6 +2,7 @@
 import argparse
 import json
 import shutil
+import subprocess
 from dataclasses import dataclass
 from decimal import Decimal, ROUND_HALF_UP
 from html import escape
@@ -20,7 +21,7 @@ INBOX = "hello@uccaara.com"
 SPECIAL = {
     "": ("Home", "AI employees for business calls", "Meet Boxster, Uccaara’s AI employee for answering calls, booking appointments and handing exceptions to your team."),
     "boxster": ("Boxster", "Meet Boxster, your AI employee", "Explore Boxster roles for reception, sales, support and more, with approved actions and human handoffs."),
-    "studio": ("Studio", "Hear Boxster in Uccaara Studio", "Listen to regional Boxster voice samples and read example conversations for reception, customer support and sales."),
+    "studio": ("Studio", "Try Boxster in Uccaara Studio", "Try a Boxster conversation in your browser, request an AI test call or listen to sample conversations."),
     "faq": ("FAQ", "Uccaara and Boxster FAQs", "Find answers about AI voice workflows, Boxster pricing, Studio, system integrations and human handoffs."),
     "pricing": ("Pricing", "Boxster pricing", "Compare local monthly estimates for Uccaara Starter and Growth and learn how Enterprise pricing is scoped."),
     "contact": ("Contact", "Discuss a Boxster workflow", "Enquire about Uccaara, request a Boxster demo or discuss a custom voice workflow for your organisation."),
@@ -232,14 +233,17 @@ def boxster(market):
 <section id="roles" class="steps-band"><div class="wrap section"><h2>Boxster roles</h2><div class="role-details">{cards}</div></div></section>{cta(market)}'''
 
 
-def studio(market):
+def studio(market, live_studio):
     samples = "".join(f'''<article class="sample-card">
 <h2>{label}</h2><p class="caller">Caller <strong>{escape(question)}</strong></p>
 <audio controls preload="none" src="/assets/audio/{market.code}-{slug}.mp3" aria-label="{label} voice sample"></audio>
 <details><summary>Read the transcript</summary><p><strong>Boxster</strong> {escape(dialogue[market.code])}</p></details>
 </article>''' for slug, label, question, dialogue in SAMPLES)
     accent = "British English" if market.code == "uk" else "Irish English"
-    return f'''<section class="wrap section"><p class="regional-note">Recorded {accent} examples. Listen to a sample or expand the transcript, then request a live demo for your own workflow.</p>
+    panels = (ROOT / "studio" / "panels.html").read_text().replace("{region}", market.code).replace(
+        "{phone_example}", "+44 7…" if market.code == "uk" else "+353 8…"
+    )
+    return (panels if live_studio else "") + f'''<section class="wrap section"><h2>Recorded voice samples</h2><p class="regional-note">Recorded {accent} examples. Listen to a sample or expand the transcript, then request a live demo for your own workflow.</p>
 <div class="samples">{samples}</div></section>{cta(market)}'''
 
 
@@ -302,13 +306,13 @@ def write_route(path, html):
     (directory / "index.html").write_text(html, encoding="utf-8")
 
 
-def build(production):
+def build(production, live_studio=False):
     if DIST.exists():
         shutil.rmtree(DIST)
     DIST.mkdir()
     shutil.copytree(ROOT / "static", DIST / "assets")
     routes = tuple(dict.fromkeys((*SPECIAL, *PAGES)))
-    special_bodies = {"boxster": boxster, "pricing": pricing, "studio": studio, "faq": faq, "contact": contact}
+    special_bodies = {"boxster": boxster, "pricing": pricing, "studio": lambda market: studio(market, live_studio), "faq": faq, "contact": contact}
     for market in MARKETS:
         for slug in routes:
             if slug in SPECIAL:
@@ -350,8 +354,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--production", action="store_true", help="Build indexable pages for the final domain")
     parser.add_argument("--zip", type=Path, help="Write a Pages direct-upload ZIP")
+    parser.add_argument("--live-studio", action="store_true", help="Bundle the ElevenLabs Studio and Pages API")
     arguments = parser.parse_args()
-    build(arguments.production)
+    build(arguments.production, arguments.live_studio)
+    if arguments.live_studio:
+        subprocess.run(["node", "studio/build.mjs"], cwd=ROOT, check=True)
+        (DIST / "_routes.json").write_text(json.dumps({"version": 1, "include": ["/api/studio/*"], "exclude": []}))
     if arguments.zip:
         with ZipFile(arguments.zip, "w", ZIP_DEFLATED) as bundle:
             for file in sorted(DIST.rglob("*")):

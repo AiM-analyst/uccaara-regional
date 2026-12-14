@@ -19,7 +19,7 @@ FAQ = (
     ("Which languages can I use?", "Discuss your target callers, languages and pronunciation needs in discovery. Test the exact vocabulary and handoff behaviour before rollout."),
     ("Can a person take over?", "A workflow can transfer a call, schedule a callback or route a task to a person with a summary. Set the triggers and escalation owner before release."),
     ("Can I connect my current tools?", "Uccaara can work with supported connectors and approved interfaces such as APIs and webhooks. Confirm which actions are available for your stack."),
-    ("What does the Studio preview do?", "The regional Studio plays sample scenarios and shows their transcripts. Request a demo to discuss a live conversation or phone trial."),
+    ("What does the Studio preview do?", "Studio includes recorded examples and transcripts. When connected, the live modes let you speak in the browser or request a test call after SMS verification."),
     ("How is pricing structured?", "Starter and Growth have monthly reference prices. Enterprise is scoped to the deployment, integrations and support required. See the local pricing page for estimates."),
     ("Can we request a security review?", "Yes. Identify the workflow and deployment you are evaluating so the review can focus on relevant controls and evidence."),
 )

@@ -1,0 +1,38 @@
+<section class="wrap section studio-live" data-studio data-region="{region}">
+  <label class="studio-scenario">Demo scenario
+    <select data-scenario>
+      <option value="reception">Reception</option>
+      <option value="support">Customer support</option>
+      <option value="sales">Sales enquiry</option>
+    </select>
+  </label>
+  <div class="studio-modes">
+    <article class="sample-card">
+      <h2>Speak in your browser</h2>
+      <p>Talk to the Boxster AI demo using your microphone. Use sample details for the conversation.</p>
+      <div class="actions"><button class="button primary" type="button" data-start disabled>Start conversation</button>
+      <button class="button outline" type="button" data-stop hidden>End conversation</button></div>
+      <div data-session-challenge></div>
+      <p class="fine" role="status" data-voice-status>Checking availability…</p>
+      <ol class="studio-transcript" aria-label="Conversation transcript" aria-live="polite" data-transcript></ol>
+    </article>
+    <article class="sample-card">
+      <h2>Request a test call</h2>
+      <p>Verify your own UK or EU mobile number by SMS. Boxster will then place one AI demo call.</p>
+      <form class="studio-call" data-call-form>
+        <fieldset data-phone-stage disabled>
+          <label>Mobile number, including country code<input data-phone type="tel" autocomplete="tel" inputmode="tel" required placeholder="{phone_example}" maxlength="26"></label>
+          <label class="studio-consent"><input data-consent type="checkbox" required><span>This is my number. I agree to receive a verification text and one Boxster AI test call.</span></label>
+          <button class="button primary" type="submit">Send verification code</button>
+        </fieldset>
+        <fieldset data-code-stage hidden disabled>
+          <label>Six-digit verification code<input data-code type="text" autocomplete="one-time-code" inputmode="numeric" required pattern="[0-9]{6}" maxlength="6"></label>
+          <div class="actions"><button class="button primary" type="submit">Verify and call me</button><button class="button outline" type="button" data-reset-call>Use another number</button></div>
+        </fieldset>
+        <div data-call-challenge></div>
+      </form>
+      <p class="fine" role="status" data-call-status>Checking availability…</p>
+    </article>
+  </div>
+</section>
+<script type="module" src="/assets/studio.js"></script>
