@@ -1,0 +1,118 @@
+{
+  "blog/ai-appointment-booking-checklist": {
+    "uk": [
+      "Appointment booking checklist",
+      "AI appointment booking checklist for UK teams",
+      "Test appointment changes, UK date formats and calendar failures before letting an AI voice workflow update bookings.",
+      [
+        [
+          "Give the assistant one job with a clear outcome",
+          "Start with appointment changes for an existing booking. Define which details the assistant must confirm, which calendar it may update, and when it should stop and ask for a person. Successful calls should end with a confirmed new appointment or a callback task. Until the calendar confirms the change, use wording that tells the caller their request is still being checked."
+        ],
+        [
+          "Speak the date in a form callers can confirm",
+          "Read back “Tuesday 3 March at half past two in the afternoon” and confirm the location before changing the record. Test date changes over a bank holiday and include two sites with different opening hours. For out-of-hours calls, give an accurate time for when staff can review the request."
+        ],
+        [
+          "Test messy bookings on a copy of the schedule",
+          "Use fictional bookings and test two callers requesting the same appointment time. Include a caller who changes their mind, a duplicate booking, and a calendar that times out after the new time is chosen. Look for one final appointment and an accurate record of what was said. Where the outcome is unclear, the workflow should flag a person for review."
+        ],
+        [
+          "Measure the work your team receives",
+          "Review the appointment record and any follow-up queue after every test. Track confirmed changes, duplicate updates and tasks with missing information. Ask the staff member who processes exceptions how much time they spent verifying or correcting the records. This helps you decide which changes are ready to handle live."
+        ]
+      ],
+      [
+        "workflow-templates",
+        "integrations",
+        "studio"
+      ]
+    ],
+    "eu": [
+      "Appointment booking checklist",
+      "AI appointment booking across EU markets",
+      "Test appointment changes across European locations, languages and time zones with a practical voice workflow checklist.",
+      [
+        [
+          "Give the assistant one job with a clear outcome",
+          "Start with appointment changes for an existing booking. Define which details the assistant must confirm, which calendar it may update, and when it should stop and ask for a person. Successful calls should end with a confirmed new appointment or a callback task. Until the calendar confirms the change, use wording that tells the caller their request is still being checked."
+        ],
+        [
+          "Confirm the location, language and local time",
+          "A caller in one country may be booking an appointment in another. State the local time of the appointment location and ask which language they prefer for the confirmation. Test a date read back in a supported language, then check that the calendar stores the same moment. Repeat for an unsupported language and verify the fallback route."
+        ],
+        [
+          "Test messy bookings on a copy of the schedule",
+          "Use fictional bookings and test two callers requesting the same appointment time. Include a caller who changes their mind, a duplicate booking, and a calendar that times out after the new time is chosen. Look for one final appointment and an accurate record of what was said. Where the outcome is unclear, the workflow should flag a person for review."
+        ],
+        [
+          "Measure the work your team receives",
+          "Review the appointment record and any follow-up queue after every test. Track confirmed changes, duplicate updates and tasks with missing information. Ask the staff member who processes exceptions how much time they spent verifying or correcting the records. This helps you decide which changes are ready to handle live."
+        ]
+      ],
+      [
+        "workflow-templates",
+        "integrations",
+        "studio"
+      ]
+    ]
+  },
+  "blog/test-voice-ai-human-handoffs": {
+    "uk": [
+      "AI call handover guide",
+      "How to test AI call handovers for UK customer support",
+      "Test call transfers, callback ownership and blocked queues before introducing an AI voice workflow to your UK support team.",
+      [
+        [
+          "Decide who owns the call when the assistant stops",
+          "A good handover gives someone enough information to finish the job. Define when the workflow can transfer a call, who accepts it, and when it must create a task instead. The person who owns either route should know which details they’ll receive, how soon they need to respond and how to close the task."
+        ],
+        [
+          "Use real opening hours in the test",
+          "Test a weekday call that reaches the right adviser, then repeat it after the support desk closes. Give the out-of-hours caller a callback window expressed in UK time. Ask a colleague to confirm that a callback raised near closing appears once in the next shift’s queue."
+        ],
+        [
+          "Test a closed queue and an interrupted caller",
+          "Pretend the receiving desk is busy. Ask for a person before giving your name, interrupt the assistant during a summary, and decline a callback. Check the next step in each case and whether the assistant makes any promise it cannot keep. Operate on fictional records while building the test set."
+        ],
+        [
+          "Check whether a colleague can continue in one step",
+          "Give a colleague the handover record and ask them to explain what the caller needs and what to do next. Check that the summary separates confirmed details from the caller’s account of the issue. Remove fields the recipient does not use and run the exercise again after any routing changes."
+        ]
+      ],
+      [
+        "guides",
+        "enterprise/deployment-and-support",
+        "studio"
+      ]
+    ],
+    "eu": [
+      "AI call handover guide",
+      "How to test multilingual AI call handovers in Europe",
+      "Test language preferences, market-specific support teams and callback records before using a voice workflow across EU markets.",
+      [
+        [
+          "Decide who owns the call when the assistant stops",
+          "A good handover gives someone enough information to finish the job. Define when the workflow can transfer a call, who accepts it, and when it must create a task instead. The person who owns either route should know which details they’ll receive, how soon they need to respond and how to close the task."
+        ],
+        [
+          "Keep the caller’s preferred language through the transfer",
+          "Ask the caller to change language in the middle of the test. Verify who can take the call in that language and what happens if that queue is closed. Check that the handover includes the preferred language and a callback time expressed in the caller’s local time. Have the receiving team review the summary in the language they work in."
+        ],
+        [
+          "Test a closed queue and an interrupted caller",
+          "Pretend the receiving desk is busy. Ask for a person before giving your name, interrupt the assistant during a summary, and decline a callback. Check the next step in each case and whether the assistant makes any promise it cannot keep. Operate on fictional records while building the test set."
+        ],
+        [
+          "Check whether a colleague can continue in one step",
+          "Give a colleague the handover record and ask them to explain what the caller needs and what to do next. Check that the summary separates confirmed details from the caller’s account of the issue. Remove fields the recipient does not use and run the exercise again after any routing changes."
+        ]
+      ],
+      [
+        "guides",
+        "enterprise/deployment-and-support",
+        "studio"
+      ]
+    ]
+  }
+}

@@ -17,6 +17,17 @@ DIST = ROOT / "dist"
 ORIGIN = "https://uccaara.com"
 PREVIEW = "https://uccaara-regional.pages.dev"
 INBOX = "hello@uccaara.com"
+BLOG = json.loads((ROOT / "blog.json").read_text())
+REGIONAL_COPY = {
+    "boxster": ("Explore how UK reception, sales and support teams can use Boxster to answer calls, book appointments and pass exceptions to a colleague.",
+                "Explore how Boxster can handle calls for EU teams, with role-specific workflows, local operating hours and routes to a colleague."),
+    "platform": ("Configure an AI voice workflow around your UK team’s booking calendar, opening hours and rules for handing calls to a colleague.",
+                 "Configure an AI voice workflow around your team’s markets, supported languages, local calendars and escalation routes."),
+    "enterprise": ("Plan a voice automation pilot around approved actions, secure access and clear ownership in your UK operations team.",
+                   "Evaluate AI voice workflows across EU markets, with deployment choices, approved system access and handovers between local teams."),
+    "pricing": ("Compare Boxster Starter and Growth prices in pounds and find out how Enterprise deployments are scoped.",
+                 "Compare Boxster Starter and Growth prices in euros and find out how Enterprise deployments are scoped."),
+}
 SPECIAL = {
     "": ("Home", "AI employees for business calls", "Meet Boxster, Uccaara’s AI employee for answering calls, booking appointments and handing exceptions to your team."),
     "boxster": ("Boxster", "Meet Boxster, your AI employee", "Explore Boxster roles for reception, sales, support and more, with approved actions and human handoffs."),
@@ -44,7 +55,7 @@ FOOTER = {
         ("boxster", "Customer support", "#customer-support"),
     ),
     "Company": (
-        ("enterprise", "Enterprise", ""), ("resources", "Resources", ""),
+        ("enterprise", "Enterprise", ""), ("resources", "Resources", ""), ("blog", "Journal", ""),
         ("what-is-uccaara", "What is Uccaara?", ""), ("about", "About Uccaara", ""),
         ("security", "Security", ""), ("privacy", "Privacy", ""),
         ("terms", "Terms", ""), ("contact", "Book a live demo", ""),
@@ -76,6 +87,8 @@ MARKETS = (
 
 
 def page_label(slug):
+    if slug in BLOG:
+        return BLOG[slug]["uk"][0]
     return (SPECIAL[slug] if slug in SPECIAL else PAGES[slug])[0]
 
 
@@ -113,24 +126,31 @@ def layout(market, slug, title, description, body, production):
     path = market.url(slug)
     canonical = origin + path
     full_title = f"{title} | Uccaara {market.code.upper()}"
-    robots = "" if production else '<meta name="robots" content="noindex, follow">'
+    robots = '<meta name="robots" content="index, follow, max-image-preview:large">' if production else '<meta name="robots" content="noindex, follow">'
     alternates = "".join(
-        f'<link rel="alternate" hreflang="{option.language_tag}" href="{ORIGIN}{option.url(slug)}">'
+        f'<link rel="alternate" hreflang="{option.language_tag}" href="{origin}{option.url(slug)}">'
         for option in MARKETS
-    ) if production else ""
-    if production and not slug:
-        alternates += f'<link rel="alternate" hreflang="x-default" href="{ORIGIN}/">'
+    )
+    if not slug:
+        alternates += f'<link rel="alternate" hreflang="x-default" href="{origin}/">'
     schema = {"@context": "https://schema.org", "@type": "WebPage", "name": title, "url": canonical,
               "description": description, "inLanguage": market.language,
               "publisher": {"@type": "Organization", "name": "Uccaara", "url": ORIGIN}}
     structured = [schema]
     if slug:
+        crumbs = [("Home", origin + market.url())]
+        if slug.startswith("blog/"):
+            crumbs.append(("Journal", origin + market.url("blog")))
+        crumbs.append((page_label(slug), canonical))
         structured.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Home", "item": origin + market.url()},
-            {"@type": "ListItem", "position": 2, "name": page_label(slug), "item": canonical},
+            {"@type": "ListItem", "position": index, "name": name, "item": url}
+            for index, (name, url) in enumerate(crumbs, 1)
         ]})
     if slug.startswith("blog/"):
-        structured.append({**schema, "@type": "Article", "headline": title, "mainEntityOfPage": canonical})
+        structured.append({**schema, "@type": "BlogPosting", "headline": title, "mainEntityOfPage": canonical,
+                           "author": schema["publisher"]})
+        if slug in BLOG:
+            structured[-1]["datePublished"] = "2026-12-14"
     group_links = "".join(
         f'<div><h3>{group}</h3><ul>'
         + "".join(f'<li>{link(market, item, label, fragment=fragment)}</li>' for item, label, fragment in routes)
@@ -146,6 +166,7 @@ def layout(market, slug, title, description, body, production):
 <meta property="og:title" content={quote_attr(full_title)}><meta property="og:description" content={quote_attr(description)}>
 <meta property="og:type" content="{'article' if slug.startswith('blog/') else 'website'}"><meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{origin}/assets/logo-dark.png"><meta property="og:site_name" content="Uccaara">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="/assets/icon.png"><link rel="preload" href="/assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/motion.js"></script><link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/site.js"></script>
 <script type="application/ld+json">{json.dumps(structured, ensure_ascii=True)}</script>
@@ -174,8 +195,9 @@ def layout(market, slug, title, description, body, production):
 
 
 def hero(market, title, desc, slug):
+    journal = link(market, "blog") + ' <span aria-hidden="true">/</span> ' if slug.startswith("blog/") else ""
     return f'''<section class="subhero"><div class="wrap">
-<nav class="breadcrumb" aria-label="Breadcrumb">{link(market, "", "Home")} <span aria-hidden="true">/</span> <span aria-current="page">{escape(page_label(slug))}</span></nav>
+<nav class="breadcrumb" aria-label="Breadcrumb">{link(market, "", "Home")} <span aria-hidden="true">/</span> {journal}<span aria-current="page">{escape(page_label(slug))}</span></nav>
 <h1>{escape(title)}</h1><p class="lede">{escape(desc)}</p>
 </div></section>'''
 
@@ -298,11 +320,31 @@ def contact(market):
 <button class="button primary" type="submit">Prepare email</button><p class="fine" data-contact-status role="status"></p></form></section>'''
 
 
-def content_page(market, slug, production):
+def market_page(market, slug):
+    if slug in BLOG:
+        return BLOG[slug][market.code]
     label, title, description, sections, related = PAGES[slug]
+    if slug in REGIONAL_COPY:
+        description = REGIONAL_COPY[slug][market.code == "eu"]
+    if slug == "blog":
+        description = ("Practical guides to testing AI voice workflows, call handovers and appointment changes for UK teams."
+                       if market.code == "uk" else "Practical guides to testing AI voice workflows across European languages, markets and time zones.")
+    return label, title, description, sections, related
+
+
+def content_page(market, slug, production):
+    label, title, description, sections, related = market_page(market, slug)
     if production and slug in {"privacy", "terms"}:
-        sections = sections[:1]
-    articles = "".join(f'<section><h2>{escape(heading)}</h2><p>{escape(text)}</p></section>' for heading, text in sections)
+        sections = sections[:-1]
+    articles = "".join('<section' + (' id="studio-privacy"' if heading == "Studio privacy" else '')
+                       + f'><h2>{escape(heading)}</h2><p>{escape(text)}</p></section>' for heading, text in sections)
+    if slug.startswith("blog/"):
+        published = ' · <time datetime="2026-12-14">14 December 2026</time>' if slug in BLOG else ''
+        articles = f'<p>By Uccaara{published}</p>' + articles
+    if slug == "blog":
+        posts = ("blog/plan-your-first-voice-workflow", *BLOG)
+        articles = "".join(f'<section><h2>{link(market, post, market_page(market, post)[1])}</h2>'
+                           f'<p>{escape(market_page(market, post)[2])}</p></section>' for post in posts)
     if not production and slug in {"privacy", "terms"}:
         articles += f'<p><a href="{ORIGIN}/{slug}">Read the published {label.lower()} page</a></p>'
     related_links = "".join(f"<li>{link(market, item)}</li>" for item in related)
@@ -330,16 +372,18 @@ def build(production, live_studio=False):
         shutil.rmtree(DIST)
     DIST.mkdir()
     shutil.copytree(ROOT / "static", DIST / "assets")
-    routes = tuple(dict.fromkeys((*SPECIAL, *PAGES)))
+    routes = tuple(dict.fromkeys((*SPECIAL, *PAGES, *BLOG)))
     special_bodies = {"boxster": boxster, "pricing": pricing, "studio": lambda market: studio(market, live_studio), "faq": faq, "contact": contact}
     for market in MARKETS:
         for slug in routes:
             if slug in SPECIAL:
                 _, title, description = SPECIAL[slug]
+                if slug in REGIONAL_COPY:
+                    description = REGIONAL_COPY[slug][market.code == "eu"]
                 title = f"{title} for {market.code.upper()} teams" if slug in {"", "pricing"} else title
                 body = homepage(market) if not slug else hero(market, title, description, slug) + special_bodies[slug](market)
             else:
-                _, title, description, _, _ = PAGES[slug]
+                _, title, description, _, _ = market_page(market, slug)
                 body = content_page(market, slug, production)
             write_route(market.url(slug), layout(market, slug, title, description, body, production))
 
@@ -347,9 +391,9 @@ def build(production, live_studio=False):
     head = f'<link rel="canonical" href="{ORIGIN if production else PREVIEW}/">'
     if not production:
         head += '<meta name="robots" content="noindex, follow">'
-    else:
-        head += ''.join(f'<link rel="alternate" hreflang="{market.language_tag}" href="{ORIGIN}{market.url()}">' for market in MARKETS)
-        head += f'<link rel="alternate" hreflang="x-default" href="{ORIGIN}/">'
+    root_origin = ORIGIN if production else PREVIEW
+    head += ''.join(f'<link rel="alternate" hreflang="{market.language_tag}" href="{root_origin}{market.url()}">' for market in MARKETS)
+    head += f'<link rel="alternate" hreflang="x-default" href="{root_origin}/">'
     write_route("/", chooser.replace("</head>", head + "</head>"))
     missing = chooser.replace("Choose your region", "Page not found")
     (DIST / "404.html").write_text(missing.replace("</head>", '<meta name="robots" content="noindex"></head>'))

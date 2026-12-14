@@ -122,6 +122,7 @@ PAGES = {
     ], ["enterprise/security", "privacy", "contact"]),
     "privacy": ("Privacy", "Uccaara website privacy overview", "Review how this website handles enquiry details and browser preferences, and find Uccaara’s published privacy overview.", [
         ("Enquiries and preferences", "The contact screen prepares an email for you to send. The animation setting is stored in your browser. Hosting providers may process routine request information to serve the site."),
+        ("Studio privacy", "If you start a live Boxster demo and allow microphone access, ElevenLabs processes the audio to hold the conversation. The demo agents are configured without voice recording and with zero retention. The Studio displays the transcript for the current session. Use fictional details in the demo."),
         ("The published policy", "Read Uccaara’s existing overview for more on enquiries, retention and privacy requests."),
     ], ["security", "contact"]),
     "terms": ("Terms", "Website terms", "Find Uccaara’s published website terms and information about separate product agreements.", [
