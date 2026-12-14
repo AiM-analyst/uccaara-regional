@@ -220,27 +220,21 @@ def homepage(market):
         ("Close the loop", "Return the outcome to the person or system that needs it."),
     )
     stages = "".join(f'<li><h3>{label}</h3><p>{text}</p></li>' for label, text in steps)
-    lines = "".join(f'<i style="--height:{height}%;--index:{i}"></i>' for i, height in enumerate(
-        [12, 19, 12, 25, 37, 58, 36, 48, 76, 54, 94, 65, 48, 88, 98, 72, 52, 83, 45, 63, 39, 32, 24, 15, 20, 10]
-    ))
     local = "UK customers" if market.code == "uk" else "customers across EU markets"
-    example = (
-        "I need to move my service appointment to Thursday." if market.code == "uk" else
-        "Can I move the appointment at your Dublin office to Thursday?"
-    )
     return f'''<section class="hero wrap">
 <div class="hero-copy" data-enter>
 <h1>From a customer call<br>to <em>work done.</em></h1>
 <p class="lede">Meet Boxster, the Uccaara AI employee that answers calls, follows your rules and handles the next approved step for {local}.</p>
 <div class="actions">{link(market, "boxster", "Meet Boxster", "button primary")}<a class="button outline" href="#how-it-works">See how it works</a></div>
 </div>
-<div class="voice-panel" data-enter>
-<div class="voice-top"><span>Boxster</span><span class="sample"><i></i> Sample workflow</span></div>
-<div class="waveform" aria-hidden="true">{lines}</div>
-<div class="call-text"><span>Caller</span><p>{example}</p></div>
-<ul class="voice-states" aria-label="Workflow stages"><li>Listening</li><li>Understanding</li><li>Acting</li><li>Complete</li></ul>
-</div>
+<figure class="voice-visual" aria-label="Illustration of the Boxster voice workflow" data-enter>
+<div class="voice-wave" aria-hidden="true"><canvas width="600" height="360"></canvas></div>
+<ol class="voice-states" aria-label="Example workflow stages">
+<li data-active>Listening</li><li>Understanding</li><li>Acting</li><li>Complete</li>
+</ol>
+</figure>
 </section>
+<script defer src="/assets/voice-wave.js"></script>
 <section class="steps-band" id="how-it-works"><div class="wrap section">
 <div class="section-head"><h2>What happens after hello?</h2><p>One call can start a booking, update a record or give the right person a task to review.</p></div>
 <ol class="steps">{stages}</ol>
